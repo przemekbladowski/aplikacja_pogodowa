@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sprawdź aktualną pogodę i jakość powietrza w dowolnym mieście">
+    <meta name="theme-color" content="#667eea">
+    <title>Pogoda i Jakość Powietrza</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 Pogoda i Jakość Powietrza</h1>
+        </header>
+
+        <section class="search-section" aria-label="Wyszukiwanie pogody">
+            <form class="search-box" id="searchForm" role="search">
+                <label for="cityInput" class="visually-hidden">Nazwa miasta</label>
+                <input type="text" id="cityInput" name="city" placeholder="Wpisz nazwę miasta..." autocomplete="off"
+                    aria-label="Wpisz nazwę miasta" required />
+                <button type="submit" id="searchBtn" aria-label="Szukaj pogody">Szukaj</button>
+            </form>
+        </section>
+
+        <div id="error" class="error hidden" role="alert" aria-live="assertive"></div>
+        <div id="loading" class="loading hidden" role="status" aria-live="polite"
+            aria-label="Ładowanie danych pogodowych">
+            <span class="loading-spinner" aria-hidden="true"></span>
+            <span>Ładowanie...</span>
+        </div>
+
+        <main id="weatherInfo" class="weather-info hidden" aria-live="polite">
+            <section class="location" aria-label="Lokalizacja">
+                <h2 id="cityName"></h2>
+                <p id="country"></p>
+            </section>
+
+            <section class="current-weather" aria-label="Aktualna pogoda">
+                <div class="weather-icon" id="weatherIcon" aria-hidden="true">
+                    ☀️
+                </div>
+                <div class="temperature">
+                    <span id="temp" aria-label="Temperatura"></span>
+                    <span class="unit">°C</span>
+                </div>
+                <p class="weather-description" id="weatherDesc"></p>
+            </section>
+
+            <section class="weather-details" aria-label="Szczegóły pogody">
+                <div class="detail-item">
+                    <span class="detail-icon" aria-hidden="true">💨</span>
+                    <div>
+                        <p class="detail-label">Wiatr</p>
+                        <p class="detail-value" id="windSpeed"></p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-icon" aria-hidden="true">💧</span>
+                    <div>
+                        <p class="detail-label">Wilgotność</p>
+                        <p class="detail-value" id="humidity"></p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-icon" aria-hidden="true">🌡️</span>
+                    <div>
+                        <p class="detail-label">Odczuwalna</p>
+                        <p class="detail-value" id="feelsLike"></p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-icon" aria-hidden="true">🔽</span>
+                    <div>
+                        <p class="detail-label">Ciśnienie</p>
+                        <p class="detail-value" id="pressure"></p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="air-quality" aria-label="Jakość powietrza">
+                <h3>Jakość Powietrza</h3>
+                <div class="aqi-container">
+                    <div class="aqi-value" id="aqiValue" role="img" aria-label="Indeks jakości powietrza"></div>
+                    <p class="aqi-label" id="aqiLabel"></p>
+                </div>
+                <div class="pollutants" role="list" aria-label="Zanieczyszczenia">
+                    <div class="pollutant-item" role="listitem">
+                        <p class="pollutant-name">PM2.5</p>
+                        <p class="pollutant-value" id="pm25"></p>
+                    </div>
+                    <div class="pollutant-item" role="listitem">
+                        <p class="pollutant-name">PM10</p>
+                        <p class="pollutant-value" id="pm10"></p>
+                    </div>
+                    <div class="pollutant-item" role="listitem">
+                        <p class="pollutant-name">NO₂</p>
+                        <p class="pollutant-value" id="no2"></p>
+                    </div>
+                    <div class="pollutant-item" role="listitem">
+                        <p class="pollutant-name">O₃</p>
+                        <p class="pollutant-value" id="o3"></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js" defer></script>
+</body>
+
+</html>
